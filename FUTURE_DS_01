@@ -1,0 +1,91 @@
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+
+# Load dataset
+df = pd.read_csv(r"C:\Users\nokom\Downloads\online_retail.csv")
+
+# Preview data
+print(df.head())
+
+# Check structure
+print(df.info())
+
+# Summary statistics
+print(df.describe())
+
+# Check missing values
+print(df.isnull().sum())
+
+# Drop rows with missing CustomerID (if exists)
+df = df.dropna(subset=['CustomerID'])
+
+# Drop rows with missing Description (if exists)
+df = df.dropna(subset=['Description'])
+
+print("Negative Quantity:", (df['Quantity'] <= 0).sum())
+print("Negative Price:", (df['UnitPrice'] <= 0).sum())
+
+print("Duplicate Rows:", df.duplicated().sum())
+
+print(df.dtypes)
+
+print(df.describe())
+
+df['InvoiceDate'] = pd.to_datetime(df['InvoiceDate'])
+print(df.dtypes)
+
+df['CustomerID'] = df['CustomerID'].astype(int)
+print(df.dtypes)
+
+df = df[df['Quantity'] > 0]
+df = df[df['UnitPrice'] > 0]
+print("Negative Quantity:", (df['Quantity'] <= 0).sum())
+print("Zero/Negative Price:", (df['UnitPrice'] <= 0).sum())
+
+# Check missing values
+print(df.isnull().sum())
+
+df['Revenue'] = df['Quantity'] * df['UnitPrice']
+
+df['Year'] = df['InvoiceDate'].dt.year
+df['Month'] = df['InvoiceDate'].dt.month
+df['MonthYear'] = df['InvoiceDate'].dt.to_period('M')
+
+total_revenue = df['Revenue'].sum()
+print("Total Revenue:", round(total_revenue, 2))
+
+total_orders = df['InvoiceNo'].nunique()
+print("Total Orders:", total_orders)
+
+total_customers = df['CustomerID'].nunique()
+print("Total Customers:", total_customers)
+
+avg_order_value = total_revenue / total_orders
+print("Average Order Value:", round(avg_order_value, 2))
+
+monthly_revenue = df.groupby('MonthYear')['Revenue'].sum().reset_index()
+monthly_revenue['MonthYear'] = monthly_revenue['MonthYear'].astype(str)
+
+plt.figure()
+plt.plot(monthly_revenue['MonthYear'], monthly_revenue['Revenue'])
+plt.xticks(rotation=90)
+plt.title("Monthly Revenue Trend")
+plt.show()
+
+top_products = df.groupby('Description')['Revenue'].sum().sort_values(ascending=False).head(10)
+
+print(top_products)
+plt.figure()
+top_products.plot(kind='bar')
+plt.title("Top 10 Products by Revenue")
+plt.show()
+
+country_revenue = df.groupby('Country')['Revenue'].sum().sort_values(ascending=False)
+
+print(country_revenue.head(10))
+
+product_volume = df.groupby('Description')['Quantity'].sum().sort_values(ascending=False).head(10)
+print(product_volume)
+
+df.to_csv("C:/Users/nokom/Downloads/cleaned_online_retail.csv", index=False)
