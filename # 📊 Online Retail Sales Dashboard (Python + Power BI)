@@ -1,0 +1,56 @@
+# FUTURE_DS_01
+📊 Online Retail Sales Dashboard
+
+🚀 Project Overview
+
+This project focuses on performing end-to-end data analysis on a retail dataset to generate actionable business insights. The workflow includes data cleaning and transformation using Python, followed by the development of an interactive dashboard in Power BI to support decision-making.
+
+🧹 Data Cleaning & Preparation (Python)
+
+The raw dataset contained inconsistencies and missing values which were addressed through:
+
+Removal of missing values in critical fields (CustomerID, Description)
+Filtering out invalid transactions (negative quantities and zero unit prices)
+Conversion of data types (e.g., InvoiceDate to datetime format)
+Creation of a new feature: Revenue = Quantity × UnitPrice
+Extraction of time-based features (Year, Month) for trend analysis
+Removal of duplicate records to ensure data integrity
+
+📊 Dashboard Development (Power BI)
+
+An interactive dashboard was developed to visualize key business metrics and trends.
+
+Key Features:
+
+📈 Revenue Trend Analysis – Monthly sales performance over time
+
+🌍 Revenue by Country – Identification of top-performing regions
+
+🛍️ Top Products – Analysis of best-selling products by quantity
+
+🎯 Key Performance Indicators (KPIs):
+
+Total Revenue
+Total Orders
+Total Customers
+Average Order Value
+🔎 Interactive Filters (Slicers):
+Country
+Product
+Date
+
+📌 Key Insights
+
+The United Kingdom is the dominant revenue-generating region
+A small number of products contribute significantly to overall sales
+Sales exhibit seasonal patterns, with peaks in certain months
+Customer purchasing behavior varies across regions
+🛠️ Tools & Technologies
+Python (Pandas, NumPy) – Data cleaning and preprocessing
+Power BI – Data visualization and dashboard creation
+
+💡 Future Improvements
+
+Implement advanced analytics (e.g., customer segmentation, forecasting)
+Enhance dashboard interactivity and design
+Integrate additional business metrics for deeper insights
